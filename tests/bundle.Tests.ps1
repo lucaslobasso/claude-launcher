@@ -7,7 +7,7 @@ AfterAll { Remove-Item Env:CLAUDE_BUNDLE_TEST -ErrorAction SilentlyContinue }
 
 Describe 'Resolve-BundleSelection' {
     It 'gives every tool, apps first, without options' {
-        Resolve-BundleSelection | Should -Be @('launcher', 'taskbar', 'boxed-messages', 'statusline', 'limit-revive', 'context-handoff', 'subagentify', 'language-spinner')
+        Resolve-BundleSelection | Should -Be @('launcher', 'taskbar', 'boxed-messages', 'statusline', 'limit-revive', 'context-handoff', 'subagentify', 'language-spinner', 'actions')
     }
     It 'takes -Only as a comma list, keeping install order' {
         Resolve-BundleSelection -Only 'limit-revive,statusline' | Should -Be @('statusline', 'limit-revive')
@@ -16,7 +16,7 @@ Describe 'Resolve-BundleSelection' {
         Resolve-BundleSelection -Only @('taskbar', 'launcher') | Should -Be @('launcher', 'taskbar')
     }
     It 'drops -Skip names' {
-        Resolve-BundleSelection -Skip 'launcher, taskbar' | Should -Be @('boxed-messages', 'statusline', 'limit-revive', 'context-handoff', 'subagentify', 'language-spinner')
+        Resolve-BundleSelection -Skip 'launcher, taskbar' | Should -Be @('boxed-messages', 'statusline', 'limit-revive', 'context-handoff', 'subagentify', 'language-spinner', 'actions')
     }
     It 'ignores case' {
         Resolve-BundleSelection -Only 'StatusLine' | Should -Be @('statusline')

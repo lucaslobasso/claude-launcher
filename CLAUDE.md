@@ -10,9 +10,9 @@ runs claude). Settings: `%USERPROFILE%\.claude\launcher\launcher.json` (folder, 
 - Version: `$LauncherVersion` in src/launcher-lib.ps1 + CHANGELOG. Release = push tag `vX.Y.Z` (release.yml publishes
   it; bootstrap.ps1 installs the latest release's source zip).
 - Running install.ps1 on the dev machine replaces the live launcher (same fragment folder); keep a backup if needed.
-- `bundle.ps1` installs the whole set (6 tools). `docs/bundle-section.md` is the canonical "Install the whole set"
-  README block: edit it here, then copy it between the `bundle:start`/`bundle:end` markers of all six READMEs
-  (claude-launcher, claude-taskbar, claude-boxed-messages, claude-statusline, claude-limit-revive, claude-language-spinner).
+- `bundle.ps1` installs the whole set (7 tools). `docs/bundle-section.md` is the canonical "Install the whole set"
+  README block: edit it here, then copy it between the `bundle:start`/`bundle:end` markers of all seven READMEs
+  (claude-launcher, claude-taskbar, claude-boxed-messages, claude-statusline, claude-sessions, claude-language-spinner, claude-actions).
 - macOS:
   - Flow: `~/Applications/<Name>.app` (stub from `src/mac/app-stub.sh`, built by `install.sh`) -> Terminal/iTerm/Ghostty
     (`terminal` in launcher.json) -> `src/mac/claude-launch.sh` (loading screen, trust, runs claude). Settings in
@@ -23,6 +23,6 @@ runs claude). Settings: `%USERPROFILE%\.claude\launcher\launcher.json` (folder, 
   - Version lives in two places: `$LauncherVersion` in src/launcher-lib.ps1 and `LAUNCHER_VERSION` in
     src/mac/launcher-lib.sh. A test checks they match.
   - On Windows, new `.sh` files need `git update-index --chmod=+x <file>` so they are executable on the Mac.
-  - A change to `docs/bundle-section.md` must still be copied into the other five READMEs (follow-up for the 1.3.0 change).
+  - A change to `docs/bundle-section.md` must be copied into the other six READMEs.
 - README layout is shared with those repos: badges, hero, pitch, unofficial note, nav, Requirements, Install, Settings,
   How it looks, Update, How it works, Troubleshooting, Uninstall, Install the whole set, Contributing, License.

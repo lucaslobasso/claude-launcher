@@ -10,7 +10,7 @@
 #
 # Tools: launcher and taskbar (Windows apps, through their own bootstrap.ps1), and the plugins boxed-messages,
 # statusline, limit-revive, context-handoff, subagentify (the last three from the claude-sessions marketplace) and
-# language-spinner (through `claude plugin`). Each tool also installs on its own; see its README. The plugins work on macOS and Linux too, with the `claude plugin` commands in their READMEs.
+# language-spinner and actions (through `claude plugin`). Each tool also installs on its own; see its README. The plugins work on macOS and Linux too, with the `claude plugin` commands in their READMEs.
 param(
     [string[]]$Only,
     [string[]]$Skip,
@@ -29,6 +29,7 @@ $BundleTools = [ordered]@{
     'context-handoff'  = @{ Kind = 'plugin'; Repo = 'claude-sessions'; What = 'Hands off to a fresh session before the context fills' }
     'subagentify'      = @{ Kind = 'plugin'; Repo = 'claude-sessions'; What = 'Splits planned work across Opus and Sonnet subagents' }
     'language-spinner' = @{ Kind = 'plugin'; Repo = 'claude-language-spinner'; What = 'Spinner words in a language you are learning' }
+    'actions'          = @{ Kind = 'plugin'; Repo = 'claude-actions'; What = 'Voice toggle and handoff buttons above the prompt' }
 }
 
 function Resolve-BundleSelection {
