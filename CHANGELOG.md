@@ -2,6 +2,11 @@
 
 All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `bundle.ps1` and the whole-set section also cover the `actions` plugin (claude-actions): `-Only actions`, seven tools in all.
+
 ## [1.3.1] - 2026-11-21
 
 ### Changed
